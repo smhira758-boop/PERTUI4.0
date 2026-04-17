@@ -1,0 +1,27 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    // Collection: test
+    // Fields:
+    //   - connection: string (required)
+    
+    match /test/{docId} {
+      allow read: if true; // Allow public read for connectivity check
+      allow write: if false; // System only
+    }
+
+    match /{path=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "entities": {
+    "test": {
+      "title": "Test",
+      "description": "Collection for connectivity tests",
+      "type": "object",
+      "properties": {
+        "connection": {
+          "type": "string",
+          "description": "Connection status string"
+        }
+      },
+      "required": ["connection"]
+    }
+  },
+  "firestore": {
+    "test/{docId}": {
+      "schema": "test",
+      "description": "System collection for connection verification"
+    }
+  }
+}
